@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Зал">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Зал дастури</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f1f3f8;color:#1a2233;padding-bottom:90px}
+header{background:linear-gradient(135deg,#111827,#1f3864);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:19px}header p{margin:2px 0 8px;font-size:12px;opacity:.75}
+.tabs{display:flex;gap:6px}.tab{flex:1;padding:9px 2px;border:0;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;font-size:12.5px;font-weight:700}.tab.on{background:#fff;color:#111827}
+main{max-width:560px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 4px rgba(20,30,60,.08);margin-bottom:12px}
+h2{margin:0 0 8px;font-size:17px}h3{margin:0 0 6px;font-size:15px}
+.days{display:flex;gap:6px;overflow:auto;margin-bottom:12px}.d{flex:0 0 auto;padding:8px 12px;border-radius:20px;background:#fff;border:1px solid #cdd5e8;font-weight:700;font-size:13px;color:#33405f}.d.on{background:#e8590c;color:#fff;border-color:#e8590c}.d.today{box-shadow:0 0 0 2px #1f3864 inset}
+.ex{display:flex;gap:10px;align-items:flex-start}.ex svg{width:150px;flex:0 0 150px;background:#fff;border:1px solid #e5e7eb;border-radius:12px}
+.ex .t{flex:1;min-width:0}.nm{font-weight:800;font-size:15px}.sr{color:#e8590c;font-weight:800;font-size:14px;margin:2px 0}
+.tip{font-size:12px;color:#5a6580;line-height:1.35}
+.sets{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.set{width:36px;height:36px;border-radius:50%;border:2px solid #c9d1e3;background:#fff;font-weight:800;color:#5a6580}.set.on{background:#1e9e55;border-color:#1e9e55;color:#fff}
+.wt{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12px;color:#5a6580}.wt input{width:80px;padding:6px;font-size:15px;border:1px solid #c9d1e3;border-radius:8px}
+.bar{height:10px;border-radius:6px;background:#dfe5f4;overflow:hidden}.bar i{display:block;height:100%;background:#1e9e55}
+.btn{border:0;border-radius:12px;background:#1f3864;color:#fff;font-weight:700;font-size:15px;padding:12px 14px}.btn.o{background:#e8590c}.btn.s{background:#eef1f8;color:#33405f}
+#rest{position:fixed;left:0;right:0;bottom:0;background:#111827;color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;z-index:9}
+#rest b{font-size:26px;min-width:70px}.rb{border:0;border-radius:10px;background:#374151;color:#fff;padding:8px 10px;font-weight:700}
+.meal{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #eef1f8}.meal:first-of-type{border-top:0}.em{font-size:34px;width:46px;text-align:center}
+.mh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.mh .big{font-size:30px}
+label{font-size:12px;color:#5a6580;display:block;margin-bottom:3px}input.i,select.i{width:100%;font-size:17px;padding:10px;border:1px solid #c9d1e3;border-radius:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.kpi{background:#f6f7fc;border-radius:12px;padding:10px;text-align:center}.kpi b{font-size:20px;display:block}.kpi span{font-size:11px;color:#5a6580}
+.chk{width:26px;height:26px;border-radius:8px;border:2px solid #c9d1e3;background:#fff;color:#fff;font-weight:800}.chk.on{background:#1e9e55;border-color:#1e9e55}
+.pill{display:inline-block;padding:3px 8px;border-radius:10px;background:#fff3e8;color:#c2410c;font-size:12px;font-weight:700}
+.bm{display:flex;gap:6px;justify-content:center}.bsv{width:100%;max-width:170px}.bsv g[data-m]{cursor:pointer}.mini .bsv{max-width:46px}.mini{display:flex;gap:0;margin-top:6px;align-items:center}.mt{font-size:12px;margin-top:6px;color:#33405f;line-height:1.35}.mt span{color:#7a859f}.mch{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.mc{padding:6px 10px;border-radius:16px;background:#eef1f8;border:1px solid #cdd5e8;font-size:12.5px;font-weight:700;color:#33405f}.mc.on{background:#e8590c;border-color:#e8590c;color:#fff}.rowx{display:flex;gap:10px}.rowx .bm{flex:0 0 120px;display:block}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{border-radius:18px;padding:10px;height:190px;position:relative;overflow:hidden}.tile b{font-size:16px;position:relative;z-index:2}.tsv{position:absolute;right:0;bottom:0;width:100%;height:82%}.xr{display:flex;gap:10px;align-items:flex-start}.xr svg{width:130px;flex:0 0 130px;background:#f6f7fc;border-radius:12px}.mini .bsv2{width:46px;height:96px}.ph{position:relative;width:100%;aspect-ratio:850/567;border-radius:12px;overflow:hidden;background:#222}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph img.b{animation:flip 1.8s steps(1) infinite}@keyframes flip{0%{opacity:0}50%{opacity:1}}
+.stp{margin-top:8px;background:#f6f7fc;border-radius:12px;padding:8px 12px}.stp summary{font-weight:700;font-size:14px;color:#1f3864}.stp ol{margin:8px 0 2px 18px;padding:0;font-size:13px;line-height:1.5;color:#33405f}.stp li{margin-bottom:5px}.vid{display:block;margin-top:8px;text-align:center;background:#e11d48;color:#fff;font-weight:700;font-size:14px;padding:10px;border-radius:12px;text-decoration:none}
+</style></head><body>
+<header><h1>🏋️ Зал дастури</h1><p>Ёғ камайтириш · 5 кун · кунлик рацион</p>
+<div class="tabs"><button class="tab on" data-t="today">Бугун</button><button class="tab" data-t="mus">Мушак</button><button class="tab" data-t="week">Ҳафта</button><button class="tab" data-t="food">Овқат</button><button class="tab" data-t="calc">Ҳисоб</button></div></header>
+<main id="m"></main>
+<div id="rest"><b id="rt">00:00</b><button class="rb" data-s="45">45с</button><button class="rb" data-s="60">60с</button><button class="rb" data-s="90">90с</button><button class="rb" data-s="120">2м</button><span style="margin-left:auto;font-size:11px;opacity:.7">дам олиш</span></div>
+<script>
+/* Ҳаракатли расмлар (stick-figure) — FK: [hipx,hipy,trunk,upperArm,forearm,thigh,shin] */
+const AN={
+squat:{m:'feet',A:[100,60,-90,100,-70,90,90],B:[82,90,-62,100,-70,8,105],eq:['barS'],alt:0},
+legpress:{m:'hip',A:[75,100,215,60,40,-35,-35],B:[75,100,215,60,40,-78,25],eq:['sled','seatR'],alt:0},
+rdl:{m:'feet',A:[100,60,-90,90,90,90,90],B:[78,64,-22,90,90,100,92],eq:['bar'],alt:0},
+legcurl:{m:'hip',A:[110,96,180,-90,-90,0,0],B:[110,96,180,-90,-90,0,-115],eq:['benchP'],alt:0},
+calf:{m:'feet',A:[100,60,-90,90,90,90,90],B:[100,51,-90,90,90,90,90],eq:['db'],alt:0},
+bench:{m:'hip',A:[125,92,180,-90,-90,20,95],B:[125,92,180,95,-95,20,95],eq:['bar','benchF'],alt:0},
+incline:{m:'hip',A:[115,96,232,-90,-90,5,90],B:[115,96,232,72,-100,5,90],eq:['db','benchI'],alt:0},
+pushup:{m:'hf',A:[95,80,-32,90,90,148,148],B:[95,100,-16,115,60,164,164],eq:[],alt:0},
+pushdown:{m:'feet',A:[100,60,-88,90,-12,90,90],B:[100,60,-88,90,88,90,90],eq:['cableTop'],alt:0},
+ohtri:{m:'hip',A:[100,96,-90,-90,150,0,90],B:[100,96,-90,-90,-90,0,90],eq:['db','seat'],alt:0},
+pulldown:{m:'hip',A:[100,100,-95,-100,-100,0,90],B:[100,100,-95,110,-60,0,90],eq:['cableTop','seat'],alt:0},
+row:{m:'hip',A:[78,100,-70,0,0,-8,85],B:[78,100,-95,175,0,-8,85],eq:['cableR','seat'],alt:0},
+bentrow:{m:'feet',A:[85,62,-25,90,90,100,92],B:[85,62,-25,160,70,100,92],eq:['bar'],alt:0},
+curl:{m:'feet',A:[100,60,-90,90,90,90,90],B:[100,60,-90,90,-75,90,90],eq:['db'],alt:0},
+ohpress:{m:'hip',A:[100,96,-90,82,-90,0,90],B:[100,96,-90,-90,-90,0,90],eq:['db','seat'],alt:0},
+lateral:{m:'feet',A:[100,60,-90,90,90,90,90],B:[100,60,-90,5,5,90,90],eq:['db'],alt:0},
+facepull:{m:'feet',A:[100,60,-90,0,0,90,90],B:[100,60,-90,160,-20,90,90],eq:['cableR'],alt:0},
+plank:{m:'hf',A:[95,100,-16,90,0,164,164],B:[95,98,-16,90,0,164,164],eq:[],alt:0},
+hangleg:{m:'hang',A:[100,80,-90,-90,-90,90,90],B:[100,80,-90,-90,-90,2,2],eq:['bar'],alt:0},
+deadlift:{m:'feet',A:[82,84,-38,90,90,18,100],B:[100,60,-90,90,90,90,90],eq:['bar'],alt:0},
+kbswing:{m:'feet',A:[100,60,-90,0,0,90,90],B:[78,66,-30,60,85,100,95],eq:['db'],alt:0},
+walk:{m:'feet',A:[100,60,-90,110,60,72,98],B:[100,60,-90,70,120,108,125],eq:['belt'],alt:1},
+stretch:{m:'feet',A:[100,60,-90,-90,-90,90,90],B:[100,60,-90,-60,-60,90,90],eq:[],alt:0}
+};
+const LEN={tor:38,ua:26,fa:24,th:28,sh:28},GROUND=124,CW=200,CH=140;
+const R=a=>a*Math.PI/180,dv=a=>[Math.cos(R(a)),Math.sin(R(a))],ad=(p,v,l)=>[p[0]+v[0]*l,p[1]+v[1]*l];
+function fk(p){const H=[p[0],p[1]],s=ad(H,dv(p[2]),LEN.tor),e=ad(s,dv(p[3]),LEN.ua),w=ad(e,dv(p[4]),LEN.fa),k=ad(H,dv(p[5]),LEN.th),a=ad(k,dv(p[6]),LEN.sh),hd=ad(s,dv(p[2]),11);return{H,s,e,w,k,a,hd}}
+function prep(o){if(o._p)return o;const pts=[];[o.A,o.B].forEach(p=>{const f=fk(p);for(const k in f)pts.push(f[k])});
+ const xs=pts.map(q=>q[0]),mx=(Math.min(...xs)+Math.max(...xs))/2,fa=fk(o.A);let dy=0;
+ if(o.m==='feet')dy=GROUND-Math.max(fa.a[1],...[fk(o.B).a[1]]);
+ else if(o.m==='hf')dy=GROUND-Math.max(fa.a[1],fa.w[1]);
+ else if(o.m==='hang')dy=8-fa.w[1];
+ else{dy=88-fa.H[1]}
+ o._p={dx:100-mx,dy};return o}
+function lerp(a,b,t){return a.map((v,i)=>v+(b[i]-v)*t)}
+function drawFig(svg,name,t){const o=prep(AN[name]),{dx,dy}=o._p;
+ const P=lerp(o.A,o.B,t),f=fk(P),far=fk(o.alt?lerp(o.A,o.B,1-t):P);
+ const T=q=>[(q[0]+dx).toFixed(1),(q[1]+dy).toFixed(1)];
+ const L=(a,b,c,w)=>{a=T(a);b=T(b);return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
+ let g='';const S=T(f.s),Hh=T(f.H),Wr=T(f.w);
+ // pol / jihozlar
+ const fl=(o.m==='feet'||o.m==='hf')?GROUND+0:null;
+ if(o.m==='hf')g+=`<rect x="14" y="${GROUND+1}" width="172" height="6" rx="3" fill="#6b7280"/>`;if(o.m==='feet'||o.m==='hf')g+=`<line x1="10" y1="${GROUND+3}" x2="190" y2="${GROUND+3}" stroke="#c9d1e3" stroke-width="3"/>`;
+ o.eq.forEach(e=>{
+  if(e==='bar'||e==='db'){const w=Wr,r=e==='bar'?6:4.5;g+=`<circle cx="${w[0]}" cy="${w[1]}" r="${r}" fill="#444"/>`+(e==='bar'?`<line x1="${w[0]-30}" y1="${w[1]}" x2="${(+w[0])+34}" y2="${w[1]}" stroke="#666" stroke-width="3"/><circle cx="${w[0]-30}" cy="${w[1]}" r="6" fill="#333"/><circle cx="${(+w[0])+30}" cy="${w[1]}" r="6" fill="#333"/>`:'')}
+  if(e==='barS'){g+=`<line x1="${S[0]-34}" y1="${S[1]-3}" x2="${+S[0]+34}" y2="${S[1]-3}" stroke="#666" stroke-width="3"/><circle cx="${S[0]-30}" cy="${S[1]-3}" r="7" fill="#333"/><circle cx="${+S[0]+30}" cy="${S[1]-3}" r="7" fill="#333"/>`}
+  if(e==='cableTop')g+=`<line x1="${Wr[0]}" y1="${Wr[1]}" x2="${Wr[0]}" y2="6" stroke="#999" stroke-width="1.5"/><circle cx="${Wr[0]}" cy="6" r="4" fill="#999"/>`;
+  if(e==='cableR')g+=`<line x1="${Wr[0]}" y1="${Wr[1]}" x2="192" y2="${Wr[1]}" stroke="#999" stroke-width="1.5"/><rect x="186" y="${Wr[1]-20}" width="8" height="40" fill="#bbb"/>`;
+  if(e==='benchF')g+=`<line x1="${Hh[0]-62}" y1="${+Hh[1]+9}" x2="${+Hh[0]+12}" y2="${+Hh[1]+9}" stroke="#3a3f4a" stroke-width="8" stroke-linecap="round"/><line x1="${Hh[0]-45}" y1="${+Hh[1]+13}" x2="${Hh[0]-45}" y2="${GROUND+3}" stroke="#8a909c" stroke-width="3"/><line x1="${Hh[0]-5}" y1="${+Hh[1]+13}" x2="${Hh[0]-5}" y2="${GROUND+3}" stroke="#8a909c" stroke-width="3"/>`;
+  if(e==='benchP')g+=`<line x1="${Hh[0]-62}" y1="${+Hh[1]+9}" x2="${+Hh[0]+14}" y2="${+Hh[1]+9}" stroke="#3a3f4a" stroke-width="8" stroke-linecap="round"/>`;
+  if(e==='benchI')g+=`<line x1="${Hh[0]-30}" y1="${+Hh[1]-25}" x2="${+Hh[0]+2}" y2="${+Hh[1]+9}" stroke="#3a3f4a" stroke-width="7" stroke-linecap="round"/><line x1="${Hh[0]-6}" y1="${+Hh[1]+9}" x2="${+Hh[0]+30}" y2="${+Hh[1]+9}" stroke="#3a3f4a" stroke-width="7" stroke-linecap="round"/>`;
+  if(e==='seat')g+=`<line x1="${Hh[0]-10}" y1="${+Hh[1]+8}" x2="${+Hh[0]+14}" y2="${+Hh[1]+8}" stroke="#3a3f4a" stroke-width="7" stroke-linecap="round"/><line x1="${Hh[0]-9}" y1="${+Hh[1]+8}" x2="${Hh[0]-9}" y2="${GROUND+3}" stroke="#8a909c" stroke-width="3"/>`;
+  if(e==='seatR')g+=`<line x1="${Hh[0]-12}" y1="${+Hh[1]+10}" x2="${+Hh[0]+8}" y2="${+Hh[1]+10}" stroke="#3a3f4a" stroke-width="7" stroke-linecap="round"/>`;
+  if(e==='sled'){const A=T(f.a);g+=`<line x1="${+A[0]-6}" y1="${+A[1]-22}" x2="${+A[0]+6}" y2="${+A[1]+22}" stroke="#555" stroke-width="6" stroke-linecap="round"/>`}
+  if(e==='belt')g+=`<line x1="30" y1="${GROUND+3}" x2="170" y2="${GROUND+3}" stroke="#555" stroke-width="5" stroke-linecap="round"/>`;
+ });
+ if(o.m==='hang')g+=`<line x1="40" y1="${Wr[1]}" x2="160" y2="${Wr[1]}" stroke="#666" stroke-width="4" stroke-linecap="round"/>`;
+ const SK='#c4c8d0',SKF='#8f95a1',OL='#2d323c',SH='#c4c8d0',SHF='#8f95a1',PT='#1b1f2a',PTF='#10131b',HI='#e63946';
+ const mu=(typeof MUS!=='undefined'&&MUS[name])?MUS[name]:{p:[],s:[]},on=k=>mu.p.includes(k)?2:mu.s.includes(k)?1:0;
+ const col=(k,base)=>{const v=on(k);return v===2?HI:v===1?'#f19aa0':base};
+ const gy=(o.m==='feet'||o.m==='hf')?GROUND+3:null;
+ if(gy&&o.m==='feet')g+=`<ellipse cx="${T(f.a)[0]}" cy="${gy}" rx="24" ry="3.2" fill="#000" opacity=".09"/>`;
+ // tapered limb
+ const shp=(a,b,r1,r2,fill,gr,bu)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;r1+=gr;r2+=gr;
+  const pt=(p,r,sg)=>(p[0]+nx*r*sg).toFixed(1)+','+(p[1]+ny*r*sg).toFixed(1);
+  let o=`<polygon points="${pt(a,r1,1)} ${pt(b,r2,1)} ${pt(b,r2,-1)} ${pt(a,r1,-1)}" fill="${fill}"/><circle cx="${a[0]}" cy="${a[1]}" r="${r1}" fill="${fill}"/><circle cx="${b[0]}" cy="${b[1]}" r="${r2}" fill="${fill}"/>`;
+  if(bu){const m=[a[0]+dx*bu[0],a[1]+dy*bu[0]];o+=`<circle cx="${m[0].toFixed(1)}" cy="${m[1].toFixed(1)}" r="${bu[1]+gr}" fill="${fill}"/>`}return o};
+ const limb=(a,b,r1,r2,fill,ol,bu)=>{a=T(a).map(Number);b=T(b).map(Number);r1*=1.22;r2*=1.22;if(bu)bu=[bu[0],bu[1]*1.22];ol='#2d323c';const dk=/^#(1b|10)/.test(fill);const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;const rm=(r1+r2)/2;const st=(k,c,w,op)=>`<line x1="${(a[0]+nx*rm*k).toFixed(1)}" y1="${(a[1]+ny*rm*k).toFixed(1)}" x2="${(b[0]+nx*rm*k*.8).toFixed(1)}" y2="${(b[1]+ny*rm*k*.8).toFixed(1)}" stroke="${c}" stroke-width="${w.toFixed(1)}" stroke-linecap="round" opacity="${op}"/>`;return shp(a,b,r1,r2,ol,.9,bu)+shp(a,b,r1,r2,fill,0,bu)+(dk?'':st(-.42,'#ffffff',rm*.5,.45)+st(.5,'#000000',rm*.45,.18));};
+ // uzoq tomon
+ g+=limb(far.H,far.k,8,6,PTF,'#000')+limb(far.k,far.a,5.4,3.6,SKF,OL)+limb(far.s,far.e,5,3.8,SKF,OL)+limb(far.e,far.w,3.8,3,SKF,OL);
+ // oyoq (yaqin)
+ const th=col('quads',PT),th2=on('hams')>on('quads')||on('glutes')>on('quads')?col(on('hams')>=on('glutes')?'hams':'glutes',PT):th;
+ g+=limb(f.H,f.k,9.5,6.5,on('hams')||on('quads')||on('glutes')?(on('quads')>=Math.max(on('hams'),on('glutes'))?col('quads',PT):col(on('hams')>=on('glutes')?'hams':'glutes',PT)):PT,'#000',[.4,7.2]);
+ g+=limb(f.k,f.a,6.2,3.8,col('calves',SK),OL,[.28,5.8]);
+ const An=T(f.a);g+=`<path d="M${(+An[0]-5).toFixed(1)} ${(+An[1]-2).toFixed(1)} q2 -3 6 -1 q6 1 8 4 q0 3 -3 3 l-10 0 q-2 0 -1 -6z" fill="#f4f6fb" stroke="#33405f" stroke-width="1.2"/>`;
+ // tana
+ const torCol=(on('chest')||on('abs')||on('lats')||on('traps')||on('lowback'))?(Math.max(on('chest'),on('abs'),on('lats'),on('traps'),on('lowback'))===2?HI:'#f19aa0'):SH;
+ g+=limb(f.H,f.s,8.5,10.5,torCol,'#1a2447',[.5,10.3]);
+ g+=limb(f.s,f.hd,3.8,3.6,SK,OL);
+ // qo'l (yaqin)
+ g+=limb(f.s,f.e,6,4.6,col('biceps',col('triceps',SK)),OL,[.4,5.4])+limb(f.e,f.w,4.6,3.2,col('forearms',SK),OL,[.25,4.8]);
+ g+=`<circle cx="${Wr[0]}" cy="${Wr[1]}" r="3.8" fill="${SK}" stroke="${OL}" stroke-width="1"/>`;
+ // yelka (deltoid)
+ g+=`<circle cx="${S[0]}" cy="${S[1]}" r="7" fill="${col('shoulders',SH)}" stroke="#1a2447" stroke-width="1"/>`;
+ // bosh
+ const Hd=T(f.hd).map(Number),hx=Hd[0],hy=Hd[1];
+ g+=`<ellipse cx="${hx}" cy="${hy}" rx="8.6" ry="9.6" fill="${SK}" stroke="#2d323c" stroke-width=".9"/><path d="M${(hx-8.6).toFixed(1)} ${hy} A8.6 9.6 0 0 1 ${(hx+8.2).toFixed(1)} ${(hy-4).toFixed(1)} Q${(hx+1).toFixed(1)} ${(hy-5)} ${(hx-4)} ${(hy-1)} Q${(hx-7)} ${(hy+1)} ${(hx-8.6).toFixed(1)} ${hy}Z" fill="#3a3f4a"/><ellipse cx="${(hx+3.6).toFixed(1)}" cy="${(hy-.2).toFixed(1)}" rx="3.6" ry="6" fill="#fff" opacity=".25"/>`;
+ svg.innerHTML=g}
+const ANIMS=new Set();let _raf=null;
+function loop(ts){ANIMS.forEach(el=>{if(!el.isConnected){ANIMS.delete(el);return}
+  const sp=(el._sp||3.2)*1000,ph=((ts%sp)/sp),t=ph<.5?ph*2:(1-ph)*2,e=(1-Math.cos(Math.PI*t))/2;drawFig(el,el.dataset.a,e)});
+ _raf=requestAnimationFrame(loop)}
+function startAnim(el,name,speed){el.dataset.a=name;el._sp=speed;ANIMS.add(el);drawFig(el,name,0);if(!_raf)_raf=requestAnimationFrame(loop)}
+
+const EX={
+squat:['Штангa билан чўккалаш','squat','Орқа (Smith ёки штанга рэкда). Тиззалар оёқ учи томон, орқа тўғри, сон полга параллелгача туширилади.'],
+legpress:['Оёқ пресс (тренажор)','legpress','Оёқларни платформага елка кенглигида қўйинг. Тиззаларни охиригача тўлиқ ростламанг.'],
+rdl:['Румин тортиш (RDL)','rdl','Тиззалар сал букик, думба орқага ётади, штанга оёқ бўйлаб тушади. Орқа тўғри.'],
+legcurl:['Оёқ букиш (ётиб, тренажор)','legcurl','Сон орқаси учун. Секин кўтаринг, 2 сония секин туширинг.'],
+calf:['Болдир кўтариш','calf','Оёқ учида тўлиқ кўтарилинг, юқорида 1 сония ушланг.'],
+bench:['Штанга ётиб сиқиш (скамейка)','bench','Куракларни қисинг, штангани кўкрак ўртасигача тушириб, итаринг. Оғир вазнда шерик (сақловчи) бўлсин.'],
+incline:['Гантел қиялик скамейкада сиқиш','incline','Скамейка 30–40°. Гантелни елка устида сиқинг, пастда кўкрак чўзилсин.'],
+pushup:['Туртиб ётиб (отжимание)','pushup','Тана тўғри чизиқда. Қорин қисиқ. Қийин бўлса тиззада.'],
+pushdown:['Трицепс блокда тушириш','pushdown','Тирсаклар тана ёнида қимирламайди, фақат билак ҳаракатланади.'],
+ohtri:['Бош орқасидан трицепс (гантел)','ohtri','Тирсак юқорига қараб қолсин, гантел бош орқасига тушади.'],
+pulldown:['Юқори блок тортиш (lat pulldown)','pulldown','Тирсакларни пастга-орқага торт, штанга кўкрак устигача. Елкани кўтарманг.'],
+row:['Ўтириб блок тортиш','row','Курак қисилади, тирсак орқага. Орқа тўғри, белдан эгилманг.'],
+bentrow:['Штанга эгилиб тортиш','bentrow','Бел тўғри, штанга қорин томон тортилади.'],
+curl:['Бицепс (гантел/штанга) букиш','curl','Тирсак тана ёнида. Секин туширинг, силкинманг.'],
+ohpress:['Елка ўтириб сиқиш (гантел)','ohpress','Гантелни бош устига сиқинг, белни эгманг.'],
+lateral:['Гантелни ёнга кўтариш','lateral','Расмда қўл олдинга кўтарилади; сизда қўл ЁНГА елка баландлигигача кўтарилади. Енгил вазн.'],
+facepull:['Юз томон тортиш (face pull)','facepull','Арқонни юзга тортинг, тирсак баланд. Орқа елка ва осаннинг соғлиғи учун.'],
+plank:['Планка','plank','Тана тўғри чизиқ. Қорин ва думба қисиқ. Нафас олишни тўхтатманг.'],
+hangleg:['Осилиб оёқ кўтариш (пресс)','hangleg','Оёқни тўғри ёки букиб кўтаринг, силкинмасдан.'],
+deadlift:['Мурда тортиш (deadlift)','deadlift','Штанга оёққа яқин, орқа тўғри, оёқ ва думба билан тур. Енгилдан бошланг.'],
+kbswing:['Гирья свинг','kbswing','Куч сон ва думбадан, қўл фақат тутиб туради. Белни эгманг.'],
+walk:['Тредмилда нишабли юриш','walk','Нишаб 8–12%, тезлик 5–6 км/соат. Ушламасдан юринг.'],
+stretch:['Чўзилиш (stretching)','stretch','Ҳар ҳаракат 20–30 сония, нафас бир маромда.']
+};
+/* [id, set, takror, дам(сония)] */
+const DAYS=[
+{k:'Кўкрак + Трицепс',e:'💪',x:[['bench',4,'8–10',90],['incline',3,'10–12',75],['pushup',3,'12–15',60],['pushdown',4,'12–15',60],['ohtri',3,'12',60]]},
+{k:'Орқа + Бицепс',e:'🦍',x:[['pulldown',4,'10–12',75],['row',4,'10–12',75],['bentrow',3,'10',75],['curl',4,'10–12',60],['facepull',3,'15',45]]},
+{k:'Оёқ',e:'🦵',x:[['squat',4,'8–12',90],['legpress',3,'12–15',90],['rdl',3,'10–12',90],['legcurl',3,'12–15',60],['calf',4,'15–20',45]]},
+{k:'Елка + Пресс',e:'🏋️',x:[['ohpress',4,'10',75],['lateral',4,'12–15',45],['facepull',3,'15',45],['hangleg',3,'12–15',45],['plank',3,'40–60 сон.',45]]},
+{k:'Бутун тана (ёғ ёқиш)',e:'🔥',x:[['deadlift',4,'6–8',120],['kbswing',4,'15',45],['pushup',3,'макс',45],['squat',3,'15 (енгил)',60],['hangleg',3,'12',45]]}
+];
+const WEEK=['Якш','Душ','Сеш','Чор','Пай','Жум','Шан'];
+/* овқат: [соат, номи, эмодзи, [[таом, грамм/дона, ккал]]] — база ~2300 ккал */
+const MEALS=[
+['07:30','Нонушта','🍳',[['Тухум (бутун)','3 дона',230],['Жўхори ёрмаси (қуруқ)','50 г',190],['Банан','1 дона',100]]],
+['10:30','Енгил газак','🥜',[['Сузма (ёғсиз/2%)','150 г',135],['Ёнғоқ (бодом/грек)','15 г',95],['Олма','1 дона',80]]],
+['13:30','Тушлик','🍗',[['Товуқ кўкраги (пишган)','180 г',300],['Гречка (қуруқ)','70 г',240],['Сабзавот салат (бодринг, помидор, карам)','250 г',70],['Зайтун мойи','10 г',90]]],
+['16:30','Машқдан олдин','🍌',[['Қора нон','2 бўлак',140],['Қатиқ (ёғсиз)','200 мл',120],['Хурма','3 дона',70]]],
+['20:00','Кечки овқат','🐟',[['Балиқ (треска/сазан) ёки ёғсиз қўй/мол гўшти','180 г',230],['Бутаркали сабзавотлар','300 г',90],['Гуруч (қуруқ)','50 г',175]]]
+];
+const MEAL_EMO={'Тухум (бутун)':'🥚','Жўхори ёрмаси (қуруқ)':'🥣','Банан':'🍌','Сузма (ёғсиз/2%)':'🧀','Ёнғоқ (бодом/грек)':'🌰','Олма':'🍎','Товуқ кўкраги (пишган)':'🍗','Гречка (қуруқ)':'🌾','Сабзавот салат (бодринг, помидор, карам)':'🥗','Зайтун мойи':'🫒','Қора нон':'🍞','Қатиқ (ёғсиз)':'🥛','Хурма':'🌴','Балиқ (треска/сазан) ёки ёғсиз қўй/мол гўшти':'🐟','Бутаркали сабзавотлар':'🥦','Гуруч (қуруқ)':'🍚'};
+
+const MN={chest:'Кўкрак',shoulders:'Елка',biceps:'Бицепс',triceps:'Трицепс',forearms:'Билак',abs:'Пресс',quads:'Сон олди',calves:'Болдир',traps:'Трапеция',lats:'Орқа (қанот)',lowback:'Бел',glutes:'Думба',hams:'Сон орқаси'};
+const MORDER=['chest','lats','shoulders','biceps','triceps','abs','quads','hams','glutes','calves','traps','lowback','forearms'];
+/* p=асосий, s=ёрдамчи */
+const MUS={
+squat:{p:['quads','glutes'],s:['hams','calves','abs']},legpress:{p:['quads','glutes'],s:['hams']},rdl:{p:['hams','glutes','lowback'],s:['lats','forearms']},
+legcurl:{p:['hams'],s:['calves']},calf:{p:['calves'],s:[]},bench:{p:['chest'],s:['shoulders','triceps']},incline:{p:['chest','shoulders'],s:['triceps']},
+pushup:{p:['chest'],s:['triceps','shoulders','abs']},pushdown:{p:['triceps'],s:[]},ohtri:{p:['triceps'],s:[]},pulldown:{p:['lats'],s:['biceps','forearms']},
+row:{p:['lats','traps'],s:['biceps','shoulders']},bentrow:{p:['lats','traps'],s:['biceps','lowback']},curl:{p:['biceps'],s:['forearms']},
+ohpress:{p:['shoulders'],s:['triceps','traps']},lateral:{p:['shoulders'],s:['traps']},facepull:{p:['shoulders','traps'],s:['biceps']},
+plank:{p:['abs'],s:['shoulders','lowback']},hangleg:{p:['abs'],s:['forearms']},deadlift:{p:['glutes','hams','lowback'],s:['traps','forearms','quads']},
+kbswing:{p:['glutes','hams'],s:['shoulders','abs','lowback']},walk:{p:['quads','calves','glutes'],s:['hams']},stretch:{p:[],s:[]}};
+const MTIP={chest:'Кўкрак: горизонтал ва қия сиқиш + ёйиш ҳаракатлари. Ҳафтада 1–2 марта.',lats:'Орқа: юқоридан тортиш (кенглик) ва горизонтал тортиш (қалинлик). Курак қисилсин.',shoulders:'Елка: сиқиш + ёнга кўтариш + орқа дельта (face pull). Енгил вазн, тоза техника.',biceps:'Бицепс: тирсак қимирламасин, секин туширинг. Орқа машқларидан кейин ҳам ишлайди.',triceps:'Трицепс қўл ҳажмининг 2/3 қисми! Блок тушириш ва бош орқасидан чўзиш.',abs:'Пресс ёғ ёқмайди — ёғ камайтириш овқат ва кардиодан. Пресс — мушакни мустаҳкамлайди.',quads:'Сон олди: чўккалаш ва оёқ пресс. Оғир, лекин техника аниқ.',hams:'Сон орқаси: румин тортиш ва оёқ букиш. Чўзилишни сезинг.',glutes:'Думба: чўккалаш, румин тортиш, мурда тортиш — энг кучли ёғ ёқувчи катта мушак гуруҳи.',calves:'Болдир: тўлиқ амплитуда, юқорида ушлаб туриш. Ҳафтада 3 марта ҳам бўлади.',traps:'Трапеция: тортиш машқлари ва мурда тортишда ишлайди.',lowback:'Бел: мурда тортиш ва румин тортиш; техника бузилмасин, оғриқ бўлса тўхтанг.',forearms:'Билак: тортиш ва тутиб туриш машқларида ишлайди.'};
+const FZ={shoulders:'<circle cx="24" cy="43" r="8.5"/><circle cx="76" cy="43" r="8.5"/>',chest:'<ellipse cx="40" cy="55" rx="11" ry="9"/><ellipse cx="60" cy="55" rx="11" ry="9"/>',abs:'<rect x="42" y="66" width="16" height="38" rx="6"/>',biceps:'<ellipse cx="17" cy="60" rx="5.3" ry="12" transform="rotate(12 17 60)"/><ellipse cx="83" cy="60" rx="5.3" ry="12" transform="rotate(-12 83 60)"/>',forearms:'<ellipse cx="11.5" cy="95" rx="4.6" ry="13" transform="rotate(4 11.5 95)"/><ellipse cx="88.5" cy="95" rx="4.6" ry="13" transform="rotate(-4 88.5 95)"/>',quads:'<ellipse cx="40" cy="131" rx="9.5" ry="21"/><ellipse cx="60" cy="131" rx="9.5" ry="21"/>',calves:'<ellipse cx="38" cy="176" rx="6" ry="15"/><ellipse cx="62" cy="176" rx="6" ry="15"/>'};
+const BZ={traps:'<path d="M50 33 L34 40 Q50 56 66 40Z"/>',shoulders:FZ.shoulders,lats:'<path d="M31 50 Q40 52 49 58 L47 88 Q38 86 33 72Z"/><path d="M69 50 Q60 52 51 58 L53 88 Q62 86 67 72Z"/>',lowback:'<rect x="42" y="88" width="16" height="16" rx="5"/>',triceps:FZ.biceps,forearms:FZ.forearms,glutes:'<ellipse cx="42" cy="115" rx="10" ry="9"/><ellipse cx="58" cy="115" rx="10" ry="9"/>',hams:'<ellipse cx="40" cy="141" rx="9" ry="17"/><ellipse cx="60" cy="141" rx="9" ry="17"/>',calves:FZ.calves};
+function bodyOne(Z,hl,tap,label){const body='<g fill="#dbe2f1" stroke="#b6c1dc" stroke-width="1"><circle cx="50" cy="17" r="11"/><rect x="45" y="26" width="10" height="9"/><path d="M26 37 Q50 31 74 37 L67 108 L33 108Z"/><path d="M33 106 L67 106 L66 112 L34 112Z"/></g><g stroke="#dbe2f1" stroke-linecap="round" fill="none"><line x1="21" y1="43" x2="12" y2="80" stroke-width="12"/><line x1="12" y1="80" x2="10" y2="110" stroke-width="9.5"/><line x1="79" y1="43" x2="88" y2="80" stroke-width="12"/><line x1="88" y1="80" x2="90" y2="110" stroke-width="9.5"/><line x1="41" y1="108" x2="38" y2="152" stroke-width="19"/><line x1="38" y1="152" x2="38" y2="196" stroke-width="12"/><line x1="59" y1="108" x2="62" y2="152" stroke-width="19"/><line x1="62" y1="152" x2="62" y2="196" stroke-width="12"/></g>';
+ let z='';for(const k in Z){const st=hl[k];const fill=st==='p'?'#e8590c':st==='s'?'#f6b27a':(tap?'#9fb0d6':'none');const op=st?'.95':(tap?'.28':'0');z+=`<g data-m="${k}" fill="${fill}" fill-opacity="${op}" stroke="${st?'#b8460a':(tap?'#8697c2':'none')}" stroke-width=".8">${Z[k]}</g>`}
+ return `<svg viewBox="0 0 100 212" class="bsv">${body}${z}<text x="50" y="209" font-size="9" text-anchor="middle" fill="#5a6580" font-weight="700">${label}</text></svg>`}
+function bodyMap(hl,tap){return `<div class="bm">${bodyOne(FZ,hl,tap,'Олд')}${bodyOne(BZ,hl,tap,'Орқа')}</div>`}
+function hlOf(id){const h={},m=MUS[id]||{p:[],s:[]};m.s.forEach(k=>h[k]='s');m.p.forEach(k=>h[k]='p');return h}
+function musTags(id){const m=MUS[id];if(!m||!m.p.length)return '';return `<div class="mt"><b>Асосий:</b> ${m.p.map(k=>MN[k]).join(', ')}${m.s.length?`<br><span>Ёрдамчи: ${m.s.map(k=>MN[k]).join(', ')}</span>`:''}</div>`}
+
+/* Мускулли расм (олд/орқа), ярмини чизиб кўзгуда такрорлаймиз */
+const mir=s=>s+`<g transform="translate(200,0) scale(-1,1)">${s}</g>`;
+const SKIN='url(#sk)',LN='#3a3f4a';
+const BASE_F=mir(`<path d="M100 72 L84 70 Q58 74 50 96 Q50 120 58 150 Q64 190 72 236 L100 240Z" fill="${SKIN}" stroke="#2d323c" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="45" cy="138" rx="11" ry="27" transform="rotate(7 45 138)" fill="${SKIN}" stroke="#2d323c" stroke-width="1.4" stroke-linejoin="round"/><path d="M40 164 Q29 190 32 224 Q40 236 48 224 Q52 190 51 164Z" fill="${SKIN}" stroke="#2d323c" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="38" cy="240" rx="8" ry="11" fill="${SKIN}" stroke="#2d323c" stroke-width="1.4" stroke-linejoin="round"/><path d="M98 236 Q70 232 66 262 Q62 304 72 342 L96 342Z" fill="${SKIN}" stroke="#2d323c" stroke-width="1.4" stroke-linejoin="round"/><path d="M74 346 Q66 366 74 398 L90 398 Q94 366 92 346Z" fill="${SKIN}" stroke="#2d323c" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="82" cy="410" rx="13" ry="6" fill="${SKIN}" stroke="#2d323c" stroke-width="1.4" stroke-linejoin="round"/>`);
+const SHORTS_F=mir(`<path d="M100 230 L68 234 Q60 258 66 280 L100 284Z" fill="#1b1f2a" stroke="#0b0d13" stroke-width="1.4"/>`);
+const BASE_B=BASE_F;
+const MF={shoulders:'<ellipse cx="54" cy="96" rx="14" ry="18" transform="rotate(-8 54 96)"/>',chest:'<path d="M99 90 Q92 85 78 88 Q64 92 62 108 Q68 127 99 124Z"/>',biceps:'<ellipse cx="45" cy="138" rx="10.5" ry="26" transform="rotate(7 45 138)"/>',forearms:'<path d="M40 166 Q30 190 33 222 Q40 232 47 222 Q51 190 50 166Z"/>',abs:'<rect x="90" y="128" width="9.5" height="17" rx="4.5"/><rect x="90" y="148" width="9.5" height="17" rx="4.5"/><rect x="90" y="168" width="9.5" height="17" rx="4.5"/><rect x="90" y="188" width="9.5" height="16" rx="4.5"/>',quads:'<path d="M98 288 Q76 284 68 296 Q62 316 72 342 L96 342Q100 316 98 288Z"/>',calves:'<path d="M74 348 Q66 366 74 396 L90 396 Q93 366 92 348Z"/>'};
+const MB={traps:'<path d="M99 70 L84 70 Q70 74 62 86 Q80 112 99 130Z"/>',shoulders:MF.shoulders,lats:'<path d="M62 102 Q56 134 70 184 L98 194 L98 138 Q80 136 62 102Z"/>',lowback:'<rect x="86" y="198" width="13" height="26" rx="6"/>',triceps:MF.biceps,forearms:MF.forearms,glutes:'<path d="M99 228 Q74 222 68 248 Q72 278 99 280Z"/>',hams:'<path d="M98 288 Q76 284 68 298 Q64 320 72 342 L96 342Z"/>',calves:MF.calves};
+const DEFF=mir('<path d="M99 124 Q80 134 70 130" stroke="'+LN+'" fill="none" stroke-width="1.2" opacity=".7"/><path d="M99 126 L99 206" stroke="'+LN+'" stroke-width="1.4" opacity=".7"/><path d="M72 150 Q70 180 76 214" stroke="'+LN+'" fill="none" stroke-width="1.2" opacity=".4"/>');
+const DEFB=mir('<path d="M99 70 L99 230" stroke="'+LN+'" stroke-width="1.5" opacity=".5"/><path d="M66 100 Q64 150 74 190" stroke="'+LN+'" fill="none" stroke-width="1.2" opacity=".4"/>');
+const HEADF='<ellipse cx="100" cy="38" rx="17" ry="21" fill="url(#sk)" stroke="#2d323c" stroke-width="1.4"/><path d="M83 34 Q84 14 100 14 Q116 14 117 34 Q108 22 100 24 Q92 22 83 34Z" fill="#3a3f4a"/><rect x="92" y="56" width="16" height="18" fill="url(#sk)"/>';
+const HEADB='<ellipse cx="100" cy="38" rx="17" ry="21" fill="#2b2118"/><rect x="92" y="56" width="16" height="18" fill="url(#sk)"/>';
+let _uid=0;
+function mbody(view,hl,box,opt){opt=opt||{};const Z=view==='front'?MF:MB,id='g'+(++_uid);
+ const mus=Object.keys(Z).map(k=>{const st=hl[k];const fill=st==='p'?'#e63946':st==='s'?'#f19aa0':'#ffffff';const op=st?(st==='p'?.9:.8):.0;return `<g data-m="${k}" fill="${fill}" fill-opacity="${op}" stroke="${st?'#8f1d2a':LN}" stroke-opacity="${st?1:.55}" stroke-width="${st?2:1.4}" ${st==='p'?'filter="url(#glow'+id+')"':''}>${mir(Z[k])}</g>`}).join('');
+ return `<svg viewBox="${box||'0 0 200 430'}" class="${opt.cls||'bsv2'}" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="sk" x1="0" x2="1"><stop offset="0" stop-color="#9ea3ae"/><stop offset=".5" stop-color="#e1e3e8"/><stop offset="1" stop-color="#9ea3ae"/></linearGradient><filter id="glow${id}"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${view==='front'?HEADF+BASE_F+mus+DEFF+SHORTS_F:HEADB+BASE_B+mus+DEFB+mir('<path d="M99 222 Q70 222 66 250 L100 262Z" fill="#232a3f" opacity="0"/>')}</svg>`}
+/* плитка кропи: [view, viewBox] */
+const TILE={chest:['front','25 50 150 130'],abs:['front','45 110 110 110'],quads:['front','35 240 130 170'],biceps:['front','5 70 190 150'],shoulders:['front','15 50 170 110'],forearms:['front','0 140 200 130'],lats:['back','25 60 150 150'],traps:['back','35 40 130 110'],triceps:['back','5 70 190 150'],lowback:['back','45 170 110 90'],glutes:['back','35 200 130 100'],hams:['back','35 270 130 100'],calves:['back','35 330 130 100']};
+const TCOL=['#f2f3f6','#eceef3','#f4f4f4','#e9ecf1'];
+function miniMap(id){const h=hlOf(id);return `<div class="mini">${mbody('front',h,'0 0 200 430','')}${mbody('back',h,'0 0 200 430','')}</div>`}
+
+const ST={
+squat:['Штангани рэкда елка устидан сал пастроққа (бўйиндан пастда) қўйинг, икки қўл билан ушланг.','Рэкдан кўтарилиб, 1–2 қадам орқага юринг: оёқлар елка кенглигида, учлари сал ташқарига.','Бош тик, орқа тўғри. Нафас олиб, тиззани букиб ва думбани орқага тортиб секин чўкинг (сон полга параллел ёки пастроқ).','Нафас чиқариб, товон орқали полни итариб тик туринг.','Ҳар доим рэк ичида ва оғир вазнда сақловчи билан ишланг.'],
+legpress:['Тренажерга ўтириб, оёқларни платформага елка кенглигида қўйинг.','Сақлагичларни туширинг ва оёқларни тўлиқ ростланг, лекин тиззани «қулфламанг».','Нафас олиб секин туширинг, то сон ва болдир орасида 90° бўлгунча.','Нафас чиқариб, асосан товон билан итаринг.','Тугагач сақлагич пиналарини албатта ўрнатинг.'],
+rdl:['Штангани қўлда ушланг (кафтлар пастга), елкадан сал кенгроқ. Тиззалар сал букик.','Орқа ва қўллар тўғри. Думбани орқага тортиб штангани оёқ бўйлаб секин туширинг.','Белни эгманг, кўкрак олдинда. Сон орқасида чўзилишни сезинг.','Думба билан олдинга итариб тик туринг, нафас чиқаринг.','Ҳаракат тез эмас, назоратли бўлсин.'],
+legcurl:['Тренажерга юзтубан ётинг, ролик болдирнинг пастида бўлсин.','Тана текис, дастакларни ушланг, оёқлар тўлиқ ростланган.','Нафас чиқариб оёқларни имкон қадар букинг, сонни скамейкадан кўтарманг; юқорида 1 сония ушланг.','Нафас олиб секин туширинг.'],
+calf:['Тренажер елка остига мослаб, оёқ панжаси платформа четида, товон осилиб турсин.','Тиззалар сал букик, қулфланмаган.','Нафас чиқариб товонни имкон қадар баландга кўтаринг, 1 сония ушланг.','Секин туширинг, болдир чўзилсин.'],
+bench:['Скамейкада ётинг, куракларни қисинг. Қўллар елкадан кенгроқ (билак ва елка орасида 90°).','Штангани стойкадан олиб, қўллар тўғри ҳолатда ушланг.','Нафас олиб секин кўкракнинг ўртасигача туширинг.','Қисқа пауза, кейин нафас чиқариб кўкрак билан итаринг.','Туширишга кўтаришдан икки баравар вақт кетсин. Оғир вазнда сақловчи бўлсин.'],
+incline:['Қия скамейкада ётинг, гантеллар сонда. Гантелларни бирма-бир елка баландлигига кўтаринг.','Билакларни бурасиз: кафтлар олдинга қараб.','Нафас чиқариб гантелларни кўкрак билан юқорига итаринг.','Юқорида 1 сония ушланг, кейин секин туширинг.','Тугагач гантелларни аввал сонга, кейин полга қўйинг.'],
+pushup:['Юзтубан ётиб, қўлларни елкадан кенгроқ қўйинг, танани тўғри ушланг.','Нафас олиб кўкрак ерга деярли тегунча туширинг.','Нафас чиқариб итарилинг, кўкракни қисинг.','Қорин қисиқ, бел эгилмасин. Қийин бўлса — тиззада бажаринг.'],
+pushdown:['Юқори блокка тўғри ёки қийшиқ дастак ўрнатинг, елка кенглигида ушланг.','Тик туринг, тирсаклар тана ёнига қисилган.','Трицепс билан дастакни сон олдигача тушириб, қўлни тўлиқ ростланг.','1 сония ушланг, секин юқорига қайтинг. Фақат билак ҳаракатланади.'],
+ohtri:['Орқали скамейкада ўтиринг, гантелни икки қўл билан бош устида ушланг.','Тирсаклар бошга яқин ва тепага қараган.','Гантелни бош орқасига секин туширинг, билак бицепсга тегунча.','Трицепс билан гантелни юқорига қайтаринг.'],
+pulldown:['Тизза ёстиқларини мослаб ўтиринг, кенг дастакни ушланг (кафтлар олдинга).','Танани ~30° орқага оғдиринг, кўкракни олдинга чиқаринг.','Нафас чиқариб дастакни юқори кўкракка тортинг: тирсаклар пастга ва орқага.','Куракларни қисиб 1 сония ушланг.','Секин юқорига қайтинг. Тана қимирламасин, билакларга эмас, орқага таянинг.'],
+row:['Блок олдига ўтириб, оёқларни платформага қўйинг, тиззалар сал букик.','Дастакларни ушланг, орқа тўғри, кўкрак олдинда.','Тана қимирламай, дастакни қорин томон тортинг, тирсаклар танага яқин.','Куракларни қисиб 1 сония ушланг, секин қайтинг.'],
+bentrow:['Штангани кафтлар пастга қилиб ушланг. Тиззалар сал букик, тана олдинга эгилган (деярли полга параллел), орқа тўғри, бош тепада.','Тана қимирламай, нафас чиқариб штангани қорин томон тортинг, тирсаклар танага яқин.','Юқорида орқа мушакларини қисинг.','Нафас олиб секин туширинг.'],
+curl:['Тик туринг, штанга елка кенглигида ушланган, кафтлар олдинга, тирсаклар танага яқин.','Нафас чиқариб штангани елка баландлигигача букинг. Фақат билак ҳаракатланади.','Юқорида бицепсни 1 сония қисинг.','Секин туширинг. Танани силкитманг.'],
+ohpress:['Орқали скамейкада ўтиринг, гантеллар сонда. Гантелларни бирма-бир елка баландлигига кўтаринг, кафтлар олдинга.','Нафас чиқариб гантелларни тепага итаринг (юқорида бир-бирига тегсин).','1 сония ушлаб, нафас олиб секин туширинг.','Белни эгманг.'],
+lateral:['Гантелларни қўлда ушлаб тик туринг, кафтлар танага қараган.','Тирсаклар сал букик, гантелларни ёнга кўтаринг (стакандан сув қуйгандек, кафтлар сал олдинга) — қўллар полга параллел бўлгунча.','Юқорида 1 сония ушланг.','Секин туширинг. Танани силкитманг, енгил вазн олинг.'],
+facepull:['Юқори блокка арқон ўрнатинг, унга қараб туринг.','Арқонни юзингиз томон тортинг, қўлларни икки ёнга ажратинг.','Тирсаклар баланд, елка билан бир чизиқда.','Юқорида орқа елка мушакларини қисинг, секин қайтинг.'],
+plank:['Юзтубан ётиб, тирсак ва оёқ панжаларига таянинг. Тирсаклар елка остида.','Тана бошдан товонгача тўғри чизиқ, қорин ва думба қисиқ.','Нафасингизни тутманг. Мумкин қадар узоқ ушлаб туринг.','Қийинлаштириш: қўл ёки оёқни кўтаринг.'],
+hangleg:['Турникка осилинг, қўллар тўғри, оёқлар пастда.','Нафас чиқариб оёқларни кўтаринг (тана билан 90° бўлгунча).','1 сония ушланг.','Секин туширинг, силкинманг. Қийин бўлса тиззани букиб кўтаринг.'],
+deadlift:['Штанга олдида туринг, оёқлар елка кенглигида.','Орқани тўғри тутиб ўтириб, штангани елка кенглигида ушланг.','Оёқларни итариб ва танани ростлаб тик туринг, нафас чиқаринг. Юқорида кўкракни чиқариб, куракларни қисинг.','Орқани тўғри тутиб, штангани секин полга туширинг.','Дастлаб енгил вазн билан техникани ўрганинг.'],
+kbswing:['Гирьяни икки қўл билан ушланг, оёқлар елкадан кенгроқ.','Думбани орқага тортиб, гирьяни оёқлар орасига силкитинг (орқа тўғри).','Думба ва сонни кескин ростлаб гирьяни кўкрак баландлигигача олдинга кўтаринг.','Куч сон ва думбадан, қўллар фақат ушлаб туради. Белни эгманг.'],
+walk:['Тредмилга чиқиб, тезликни 5–6 км/соат, нишабни 8–12% қилиб қўйинг.','Тик юринг, дастакларни ушламасликка ҳаракат қилинг.','Пульс ~120–140 бўлсин. 20–30 минут давом этинг.'],
+stretch:['Оёқларни тўғри ушлаб, ёнбошдан олдинга эгилинг ва сон орқасида чўзилишни сезинг.','20–30 сония ушланг, нафасни тутманг.','Оғриқ бўлса — тўхтанг. Иккала оёққа такрорланг.']};
+const STQ={squat:'barbell back squat proper form',legpress:'leg press proper form',rdl:'romanian deadlift proper form',legcurl:'lying leg curl proper form',calf:'standing calf raise proper form',bench:'barbell bench press proper form',incline:'incline dumbbell press proper form',pushup:'push up proper form',pushdown:'triceps pushdown proper form',ohtri:'seated overhead dumbbell triceps extension form',pulldown:'wide grip lat pulldown proper form',row:'seated cable row proper form',bentrow:'bent over barbell row proper form',curl:'barbell curl proper form',ohpress:'seated dumbbell shoulder press form',lateral:'dumbbell lateral raise proper form',facepull:'face pull proper form',plank:'plank proper form',hangleg:'hanging leg raise proper form',deadlift:'barbell deadlift proper form',kbswing:'kettlebell swing proper form',walk:'incline treadmill walking',stretch:'hamstring stretch'};
+function stepsHTML(id){const s=ST[id];if(!s)return '';return `<details class="stp"><summary>📋 Қандай бажарилади (қадамлар)</summary><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol></details><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(STQ[id]||EX[id][0])}">▶ Видеода кўриш (тўғри техника)</a>`}
+
+const $=id=>document.getElementById(id),M=$('m');
+const ph=id=>`<div class="ph"><img src="img/${id}_0.jpg" alt=""><img class="b" src="img/${id}_1.jpg" alt=""></div>`;
+const ls={g:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const dstr=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+let TAB='today';const jsDow=new Date().getDay();
+let SEL=jsDow>=1&&jsDow<=5?jsDow-1:-1; // -1 = дам куни
+let FOOD=SEL>=0?'train':'rest';
+function tabs(t){TAB=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));ANIMS.clear();({today:vToday,mus:vMus,week:vWeek,food:vFood,calc:vCalc})[t]();window.scrollTo(0,0)}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tabs(b.dataset.t));
+/* --- бугун --- */
+function daysBar(){const names=['Душ','Сеш','Чор','Пай','Жум'];return '<div class="days">'+names.map((n,i)=>`<div class="d ${SEL===i?'on':''} ${jsDow-1===i?'today':''}" data-i="${i}">${n}</div>`).join('')+`<div class="d ${SEL<0?'on':''} ${jsDow===0||jsDow===6?'today':''}" data-i="-1">Дам куни</div></div>`}
+function bindDays(f){document.querySelectorAll('.d').forEach(d=>d.onclick=()=>{SEL=+d.dataset.i;FOOD=SEL>=0?'train':'rest';f()})}
+function vToday(){
+ let h=daysBar();
+ if(SEL<0){h+=`<div class="card"><h2>😴 Дам куни — фаол тикланиш</h2><div style="display:flex;gap:10px;align-items:center"><div style="width:150px;flex:0 0 150px">${ph('walk')}</div><div class="tip" style="font-size:13px">• 8–10 минг қадам юриш (ёки 40 мин енгил юриш)<br>• 10–15 мин чўзилиш<br>• 7–8 соат уйқу<br>• 3 литр сув<br>Тикланиш — мушак шу пайт ўсади, ёғ ҳам шу тартибда камаяди.</div></div></div>`;M.innerHTML=daysBar()+h.slice(h.indexOf('</div></div>')+12);bindDays(vToday);return}
+ const D=DAYS[SEL],key='w'+dstr()+'_'+SEL,done=ls.g(key,{});
+ let total=0,got=0;D.x.forEach(([id,s],i)=>{total+=s;for(let j=0;j<s;j++)if(done[i+'_'+j])got++});
+ h+=`<div class="card"><h2>${D.e} ${D.k}</h2><div class="bar"><i style="width:${total?got/total*100:0}%"></i></div><div class="tip" style="margin-top:6px">Бажарилди: ${got} / ${total} подход · умумий вақт ~60–70 мин</div></div>`;
+ h+=`<div class="card"><h3>🔥 Қизиш (8–10 мин)</h3><div class="tip" style="font-size:13px">5 мин енгил тредмил/велотренажор · қўл ва елка айлантириш 20× · енгил вазн билан биринчи машқдан 1–2 тайёрлов подход (12–15 такрор).</div></div>`;
+ D.x.forEach(([id,s,r,rest],i)=>{const e=EX[id],wk='kg_'+id,w=ls.g(wk,'');
+  h+=`<div class="card"><div class="ex" style="display:block">${ph(id)}<div class="t" style="margin-top:8px"><div class="nm">${i+1}. ${e[0]}</div><div class="sr">${s} × ${r}</div><div class="tip">Дам: ${rest} сония</div><div class="tip" style="margin-top:4px">${e[2]}</div></div></div>${stepsHTML(id)}
+  <div class="rowx" style="margin-top:8px;align-items:center">${miniMap(id)}${musTags(id)}</div>
+  <div class="sets">${Array.from({length:s},(_,j)=>`<button class="set ${done[i+'_'+j]?'on':''}" data-i="${i}" data-j="${j}" data-r="${rest}">${j+1}</button>`).join('')}</div>
+  <div class="wt">Вазн (кг): <input type="number" inputmode="decimal" value="${w}" data-k="${wk}" placeholder="—"> <span>охирги вазн сақланади</span></div></div>`});
+ h+=`<div class="card"><h3>🏃 Кардио (20–30 мин)</h3><div class="ex"><div style="width:150px;flex:0 0 150px">${ph('walk')}</div><div class="t"><div class="tip" style="font-size:13px">Тредмил нишаб 8–12%, 5–6 км/соат — пульс максимумнинг ~65–75% (≈ 120–140). Машқдан ҳолос кейин. Ёғ ёқиш учун ҳафтасига 4 марта.</div></div></div></div>`;
+ h+=`<div class="card"><h3>🧘 Совиш (5–10 мин)</h3><div class="ex"><div style="width:150px;flex:0 0 150px">${ph('stretch')}</div><div class="t"><div class="tip" style="font-size:13px">Ишлаган мушакларни 20–30 сония чўзинг. Сув ичинг, 30–40 минут ичида оқсилли овқат енг.</div></div></div></div>`;
+ M.innerHTML=h;bindDays(vToday);document.querySelectorAll('svg.an').forEach(s=>startAnim(s,s.dataset.a,+(s.dataset.sp||3.2)));
+ document.querySelectorAll('.set').forEach(b=>b.onclick=()=>{const k=b.dataset.i+'_'+b.dataset.j,d=ls.g(key,{});d[k]=!d[k];ls.s(key,d);if(d[k])startRest(+b.dataset.r);const y=window.scrollY;vToday();window.scrollTo(0,y)});
+ document.querySelectorAll('.wt input').forEach(i=>i.onchange=()=>ls.s(i.dataset.k,i.value))}
+
+/* --- мушак --- */
+let MSEL='chest',MPICK=0;
+function vMus(){
+ if(!MPICK){let h=`<div class="card"><h2>🎯 Қайси мушак?</h2><div class="tip">Мушак гуруҳини танланг — шу мушак учун машқлар очилади.</div></div><div class="tiles">`;
+  MORDER.forEach((k,i)=>{const t=TILE[k],hl={};hl[k]='p';h+=`<div class="tile" data-m="${k}" style="background:${TCOL[i%TCOL.length]}"><b>${MN[k]}</b>${mbody(t[0],hl,t[1],{cls:'tsv'})}</div>`});
+  M.innerHTML=h+'</div>';document.querySelectorAll('.tile').forEach(el=>el.onclick=()=>{MSEL=el.dataset.m;MPICK=1;vMus();scrollTo(0,0)});return}
+ const t=TILE[MSEL],hl={};hl[MSEL]='p';
+ let h=`<div class="card" style="padding:0;overflow:hidden"><div style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#f2f3f6,#e9ecf1);padding:12px"><button class="btn s" id="bk">← Орқага</button><div style="flex:1"><h2 style="margin:0">${MN[MSEL]}</h2></div></div><div style="display:flex;gap:10px;padding:12px;align-items:center"><div style="flex:0 0 46%;height:210px;position:relative;overflow:hidden;background:#f2f3f6;border-radius:14px">${mbody(t[0],hl,t[1],{cls:'tsv'})}</div><div class="tip" style="font-size:13px">${MTIP[MSEL]}</div></div></div>`;
+ const list=Object.keys(MUS).filter(id=>MUS[id].p.includes(MSEL)),list2=Object.keys(MUS).filter(id=>MUS[id].s.includes(MSEL));
+ const row=id=>{const e=EX[id],days=DAYS.map((d,i)=>d.x.some(x=>x[0]===id)?['Душ','Сеш','Чор','Пай','Жум'][i]:null).filter(Boolean);
+  return `<div class="card">${ph(id)}<div class="t" style="margin-top:8px"><div class="nm">${e[0]}</div><div class="tip">${days.length?days.join(', '):'Режада йўқ'}</div><div class="tip" style="margin-top:4px">${e[2]}</div>${musTags(id)}</div>${stepsHTML(id)}</div>`};
+ h+=`<div class="tip" style="margin:4px 4px 8px;font-weight:800;color:#e8590c">АСОСИЙ МАШҚЛАР</div>`+list.map(row).join('');
+ if(list2.length)h+=`<div class="tip" style="margin:4px 4px 8px;font-weight:800;color:#7a859f">ЁРДАМЧИ СИФАТИДА ИШЛАЙДИ</div>`+list2.map(row).join('');
+ M.innerHTML=h;document.querySelectorAll('svg.an').forEach(s=>startAnim(s,s.dataset.a,3.2));$('bk').onclick=()=>{MPICK=0;vMus();scrollTo(0,0)}}
+/* --- ҳафта --- */
+function vWeek(){let h='<div class="card"><h2>📅 Ҳафталик режа</h2>';
+ DAYS.forEach((d,i)=>{h+=`<div class="meal"><div class="em">${d.e}</div><div style="flex:1"><div class="nm">${['Душанба','Сешанба','Чоршанба','Пайшанба','Жума'][i]} — ${d.k}</div><div class="tip">${d.x.map(x=>EX[x[0]][0]).join(' · ')}</div></div></div>`});
+ h+=`<div class="meal"><div class="em">😴</div><div style="flex:1"><div class="nm">Шанба / Якшанба</div><div class="tip">Дам: юриш 8–10 минг қадам, чўзилиш, уйқу</div></div></div></div>
+ <div class="card"><h3>📌 Қоидалар (ёғ камайтириш)</h3><div class="tip" style="font-size:13px;line-height:1.6">• Вазн: охирги 2 такрор қийин бўлсин, лекин техника бузилмасин.<br>• Ҳар 2 ҳафтада вазн ёки такрорни озгина ошириб боринг.<br>• Оқсил кунига вазнга 2 г/кг, сув 3 л, уйқу 7–8 соат.<br>• Ҳафтада 0,5–0,8 кг озиш нормал; тезроқ озиш мушакни ҳам йўқотади.<br>• 4–6 ҳафтадан кейин 1 ҳафта енгил (deload).<br>• Оғриқ бўлса — тўхтанг. Ёши катта/касаллик бўлса аввал шифокор билан маслаҳатлашинг.<br><span style="font-size:11px;opacity:.7">Машқ суратлари: free-exercise-db (yuhonas) — очиқ лицензия (Unlicense).</span></div></div>`;
+ M.innerHTML=h}
+/* --- овқат --- */
+function target(){return ls.g('prof',null)?.kcal||2200}
+function baseTotal(rest){return MEALS.filter((m,i)=>!(rest&&i===3)).reduce((a,m)=>a+m[3].reduce((b,x)=>b+x[2],0),0)}
+function sc(txt,f){return txt.replace(/(\d+)\s*(г|мл|дона|бўлак)/,(m,n,u)=>{let v=+n*f;if(u==='г'||u==='мл')v=Math.round(v/5)*5;else v=Math.max(1,Math.round(v*2)/2);return v+' '+u})}
+function vFood(){const rest=FOOD==='rest',tg=target(),f=tg/baseTotal(rest),key='f'+dstr(),done=ls.g(key,{});
+ let h=`<div class="days"><div class="d ${!rest?'on':''}" data-f="train">🏋️ Машқ куни</div><div class="d ${rest?'on':''}" data-f="rest">😴 Дам куни</div></div>
+ <div class="card"><h2>🍽 Кунлик рацион</h2><div class="g3"><div class="kpi"><b>${tg}</b><span>ккал мақсад</span></div><div class="kpi"><b>${Math.round(ls.g('prof',{}).prot||160)} г</b><span>оқсил</span></div><div class="kpi"><b>3 л</b><span>сув</span></div></div>
+ <div class="tip" style="margin-top:8px">Миқдорлар «Ҳисоб» бўлимидаги мақсадга мослаб ўзгаради. Тайёр бўлмаса — стандарт 2200 ккал.</div></div>`;
+ MEALS.forEach((m,i)=>{if(rest&&i===3)return;const kc=Math.round(m[3].reduce((a,x)=>a+x[2],0)*f);
+  h+=`<div class="card"><div class="mh"><div class="big">${m[2]}</div><div style="flex:1"><div class="nm">${m[1]} <span class="pill">${m[0]}</span></div><div class="tip">≈ ${kc} ккал</div></div><button class="chk ${done[i]?'on':''}" data-i="${i}">✓</button></div>`+
+  m[3].map(x=>`<div class="meal"><div class="em">${MEAL_EMO[x[0]]||'🍽'}</div><div style="flex:1"><div style="font-weight:700;font-size:14px">${x[0]}</div><div class="tip">${sc(x[1],f)} · ${Math.round(x[2]*f)} ккал</div></div></div>`).join('')+'</div>'});
+ h+=`<div class="card"><h3>💡 Маслаҳат</h3><div class="tip" style="font-size:13px;line-height:1.6">• Қўй гўштини ёғсиз қисмини танланг (ёғ-думбасиз), қайнатиб ёки гриль.<br>• Ширинлик, газли сув, ёғли овқатни камайтиринг; нон ва гуручни тарозида ўлчанг.<br>• Оқсил етмаса — кечки овқатга сузма ёки 2–3 тухум оқсили қўшинг.<br>• Овқатни ҳар 3–4 соатда ейиш осон; кечки овқат ухлашдан 2–3 соат олдин.</div></div>`;
+ M.innerHTML=h;document.querySelectorAll('[data-f]').forEach(d=>d.onclick=()=>{FOOD=d.dataset.f;vFood()});
+ document.querySelectorAll('.chk').forEach(b=>b.onclick=()=>{const d=ls.g(key,{});d[b.dataset.i]=!d[b.dataset.i];ls.s(key,d);const y=scrollY;vFood();scrollTo(0,y)})}
+/* --- ҳисоб --- */
+function vCalc(){const p=ls.g('prof',{w:'',h:'',a:'',lvl:'1.55',def:'20'});
+ M.innerHTML=`<div class="card"><h2>🧮 Ўз мақсадингизни ҳисоблаш</h2>
+ <div class="g3"><div><label>Вазн, кг</label><input class="i" id="pw" type="number" inputmode="decimal" value="${p.w||''}"></div><div><label>Бўй, см</label><input class="i" id="ph" type="number" inputmode="decimal" value="${p.h||''}"></div><div><label>Ёш</label><input class="i" id="pa" type="number" inputmode="decimal" value="${p.a||''}"></div></div>
+ <div style="margin-top:8px"><label>Кундалик фаоллик</label><select class="i" id="pl"><option value="1.45">Ўртача (иш + 5 кун зал)</option><option value="1.55">Фаол (оғир иш + 5 кун зал)</option><option value="1.7">Жуда фаол (ферма/завод оғир меҳнат)</option></select></div>
+ <div style="margin-top:8px"><label>Ёғ камайтириш интенсивлиги</label><select class="i" id="pd"><option value="15">Енгил (−15%)</option><option value="20">Ўртача (−20%) — тавсия</option><option value="25">Тез (−25%)</option></select></div>
+ <button class="btn o" style="width:100%;margin-top:12px" id="go">Ҳисоблаш</button><div id="out"></div></div>
+ <div class="card"><h3>📈 Прогресс</h3><div class="tip" style="margin-bottom:6px">Ҳафтада 1 марта эрталаб вазнингизни ёзинг.</div><div style="display:flex;gap:8px"><input class="i" id="nw" type="number" inputmode="decimal" placeholder="кг"><button class="btn" id="aw">Қўшиш</button></div><div id="wl" class="tip" style="margin-top:8px"></div></div>`;
+ $('pl').value=p.lvl||'1.55';$('pd').value=p.def||'20';
+ const calc=()=>{const w=+$('pw').value,h=+$('ph').value,a=+$('pa').value;if(!w||!h||!a){$('out').innerHTML='<div class="tip" style="margin-top:8px">Вазн, бўй ва ёшни киритинг.</div>';return}
+  const bmr=10*w+6.25*h-5*a+5,tdee=bmr*(+$('pl').value),kcal=Math.round(tdee*(1-(+$('pd').value)/100)/10)*10,prot=Math.round(2*w),fat=Math.round(0.8*w),carb=Math.round((kcal-prot*4-fat*9)/4);
+  ls.s('prof',{w,h,a,lvl:$('pl').value,def:$('pd').value,kcal,prot});
+  $('out').innerHTML=`<div class="g3" style="margin-top:12px"><div class="kpi"><b>${Math.round(tdee)}</b><span>сарфланиш</span></div><div class="kpi"><b>${kcal}</b><span>мақсад ккал</span></div><div class="kpi"><b>${prot} г</b><span>оқсил</span></div><div class="kpi"><b>${fat} г</b><span>ёғ</span></div><div class="kpi"><b>${carb} г</b><span>углевод</span></div><div class="kpi"><b>${Math.round(w*0.035*10)/10} л</b><span>сув</span></div></div><div class="tip" style="margin-top:8px">Натижа сақланди, «Овқат» бўлими шунга мослашди. 2 ҳафта озмаса — 150 ккал камайтиринг.</div>`};
+ $('go').onclick=calc;if(p.kcal)calc();
+ const wl=()=>{const a=ls.g('wlog',[]);$('wl').innerHTML=a.length?a.slice(-8).reverse().map(x=>`${x[0]}: <b>${x[1]} кг</b>`).join('<br>'):'Ҳали ёзув йўқ'};wl();
+ $('aw').onclick=()=>{const v=+$('nw').value;if(!v)return;const a=ls.g('wlog',[]);a.push([dstr(),v]);ls.s('wlog',a);$('nw').value='';wl()}}
+/* --- дам таймер --- */
+let RT=null,RS=0;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function startRest(s){RS=s;clearInterval(RT);$('rt').textContent=fmt(RS);RT=setInterval(()=>{RS--;$('rt').textContent=fmt(Math.max(0,RS));if(RS<=0){clearInterval(RT);try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>o.stop(),400)}catch(e){}}},1000)}
+document.querySelectorAll('.rb').forEach(b=>b.onclick=()=>startRest(+b.dataset.s));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+tabs('today');
+</script></body></html>
